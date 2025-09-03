@@ -1,10 +1,24 @@
 {
-  "name": "${PROJECT_NAME}",
+  "name": "Portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "Portfolio d'étudiant en développement web",
   "main": "index.js",
   "scripts": {
+    "build-css": "tailwindcss -i ./src/styles.css -o ./dist/output.css",
+    "watch-css": "tailwindcss -i ./src/styles.css -o ./dist/output.css --watch",
+    "dev": "python -m http.server 8000",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "private": true
+  "keywords": [
+    "portfolio",
+    "tailwindcss",
+    "web-development"
+  ],
+  "author": "Aurélien",
+  "private": true,
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.12"
+  }
 }
