@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurélien Flahaut - Développeur Full-Stack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="./dist/output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-dark text-white overflow-x-hidden">
+<!-- Arrière-plan animé -->
+<div class="animated-bg"></div>
+
+<!-- Curseur personnalisé -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- Particules d'arrière-plan améliorées -->
+<div class="fixed inset-0 pointer-events-none z-0">
+    <div class="floating-particles" id="particles"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full nav-glass z-50">
+    <div class="container-custom">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center">
+                <span class="text-2xl font-bold text-neon">Aurélien.dev</span>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    <a href="#accueil" class="text-gray-300 hover:text-neon transition-all duration-300 relative group">
+                        Accueil
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#apropos" class="text-gray-300 hover:text-neon transition-all duration-300 relative group">
+                        À propos
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#competences" class="text-gray-300 hover:text-neon transition-all duration-300 relative group">
+                        Compétences
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#projets" class="text-gray-300 hover:text-neon transition-all duration-300 relative group">
+                        Projets
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-300 hover:text-neon transition-all duration-300 relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+            </div>
+            <button class="md:hidden text-neon" id="mobile-menu-button">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Mobile menu -->
+    <div class="md:hidden hidden" id="mobile-menu">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 glass-card m-4">
+            <a href="#accueil" class="block px-3 py-2 text-gray-300 hover:text-neon transition-colors">Accueil</a>
+            <a href="#apropos" class="block px-3 py-2 text-gray-300 hover:text-neon transition-colors">À propos</a>
+            <a href="#competences" class="block px-3 py-2 text-gray-300 hover:text-neon transition-colors">Compétences</a>
+            <a href="#projets" class="block px-3 py-2 text-gray-300 hover:text-neon transition-colors">Projets</a>
+            <a href="#contact" class="block px-3 py-2 text-gray-300 hover:text-neon transition-colors">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="accueil" class="relative pt-16 min-h-screen flex items-center">
+    <div class="container-custom relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="animate-in" data-delay="100">
+                <div class="inline-block px-4 py-2 bg-gradient-to-r from-neon/20 to-blue-400/20 rounded-full text-neon text-sm font-medium mb-6 backdrop-blur-sm border border-neon/30">
+                    🎓 Étudiant en alternance jusqu'en août 2026
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white">
+                    Salut, je suis
+                    <span class="text-neon block">Aurélien Flahaut</span>
+                </h1>
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-700 mb-8">
+                    <span class="text-blue-400">const</span> <span class="text-white">developer</span> = {<br>
+                    &nbsp;&nbsp;<span class="text-yellow-400">name</span>: <span class="text-green-400">"Aurélien Flahaut"</span>,<br>
+                    &nbsp;&nbsp;<span class="text-yellow-400">skills</span>: [<span class="text-green-400">"Angular"</span>, <span class="text-green-400">"Next.js"</span>, <span class="text-green-400">"Java"</span>],<br>
+                    &nbsp;&nbsp;<span class="text-yellow-400">passion</span>: <span class="text-green-400">"Full-stack development"</span><br>
+                    };
+                </div>
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    Développeur full-stack passionné, actuellement en alternance. Je transforme vos idées en applications web modernes et performantes avec 2 ans d'expérience dans le développement.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#projets" class="btn-primary text-center group">
+                        <span class="flex items-center justify-center gap-2">
+                            Découvrir mes projets
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </span>
+                    </a>
+                    <a href="#contact" class="btn-secondary text-center group">
+                        <span class="flex items-center justify-center gap-2">
+                            Parlons de votre projet
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center animate-in" data-delay="300">
+                <div class="relative">
+                    <div class="relative w-80 h-80 glass-card flex items-center justify-center">
+                        <div class="text-center">
+                            <i data-lucide="code" class="w-24 h-24 text-neon mx-auto mb-4"></i>
+                            <div class="text-sm text-gray-400 font-mono">
+                                Building the future...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+        <div class="w-6 h-10 border-2 border-neon/50 rounded-full flex justify-center">
+            <div class="w-1 h-3 bg-neon rounded-full mt-2"></div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="apropos" class="section-padding relative">
+    <div class="container-custom">
+        <div class="text-center mb-16 animate-in" data-delay="100">
+            <div class="inline-block px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full text-blue-400 text-sm font-medium mb-4 backdrop-blur-sm border border-blue-400/30">
+                🚀 Mon histoire
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">À propos de moi</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                La passion du code au service de vos ambitions digitales
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="animate-in" data-delay="200">
+                <h3 class="text-3xl font-semibold gradient-text mb-8">Mon parcours créatif</h3>
+                <div class="space-y-6 text-gray-300 leading-relaxed">
+                    <p class="text-lg">
+                        🎯 <strong class="text-white">Développeur passionné</strong> avec 2 ans d'expérience en alternance dans la création d'expériences numériques. Je transforme vos idées en solutions digitales innovantes.
+                    </p>
+                    <p class="text-lg">
+                        💡 Spécialisé dans le <strong class="text-neon">développement full-stack</strong>, je maîtrise les technologies modernes comme Angular, Next.js, Java et Spring Boot pour créer des applications performantes.
+                    </p>
+                    <p class="text-lg">
+                        🌟 Actuellement étudiant en alternance jusqu'en août 2026, je développe mes compétences sur des projets concrets tout en poursuivant ma formation.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="mt-12 space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-3 h-3 bg-neon rounded-full mt-2 animate-pulse"></div>
+                        <div>
+                            <h4 class="text-white font-semibold">Sept 2024 - Août 2026</h4>
+                            <p class="text-gray-400">Étudiant en alternance - Développeur Full-Stack</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-3 h-3 bg-blue-400 rounded-full mt-2"></div>
+                        <div>
+                            <h4 class="text-white font-semibold">2022 - 2024</h4>
+                            <p class="text-gray-400">Formation développement web et projets personnels</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 animate-in" data-delay="400">
+                <div class="neon-card p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-neon to-blue-400 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="calendar" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2 text-xl">2 ans</h4>
+                    <p class="text-gray-400">d'alternance</p>
+                </div>
+
+                <div class="neon-card p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="code" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2 text-xl">3</h4>
+                    <p class="text-gray-400">projets principaux</p>
+                </div>
+
+                <div class="neon-card p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="layers" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2 text-xl">Full-Stack</h4>
+                    <p class="text-gray-400">spécialité</p>
+                </div>
+
+                <div class="neon-card p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="coffee" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2 text-xl">∞</h4>
+                    <p class="text-gray-400">cafés bus</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="competences" class="section-padding relative grid-bg">
+    <div class="container-custom">
+        <div class="text-center mb-16 animate-in" data-delay="100">
+            <div class="inline-block px-4 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full text-purple-400 text-sm font-medium mb-4 backdrop-blur-sm border border-purple-400/30">
+                ⚡ Expertise technique
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Mes compétences</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Technologies et outils que je maîtrise pour créer des expériences exceptionnelles
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Frontend -->
+            <div class="neon-card p-8 animate-in group" data-delay="200">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="monitor" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white">Frontend</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">HTML/CSS</span>
+                            <span class="text-neon text-sm font-mono">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">JavaScript</span>
+                            <span class="text-neon text-sm font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Angular</span>
+                            <span class="text-neon text-sm font-mono">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Tailwind CSS</span>
+                            <span class="text-neon text-sm font-mono">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="neon-card p-8 animate-in group" data-delay="300">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="server" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white">Backend</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Java</span>
+                            <span class="text-neon text-sm font-mono">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Spring Boot</span>
+                            <span class="text-neon text-sm font-mono">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">PHP</span>
+                            <span class="text-neon text-sm font-mono">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Laravel</span>
+                            <span class="text-neon text-sm font-mono">50%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Base de données & Outils -->
+            <div class="neon-card p-8 animate-in group" data-delay="400">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-6 transition-transform">
+                        <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white">Base de données & Outils</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">MySQL</span>
+                            <span class="text-neon text-sm font-mono">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">PostgreSQL</span>
+                            <span class="text-neon text-sm font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Git</span>
+                            <span class="text-neon text-sm font-mono">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-300 font-medium">Next.js</span>
+                            <span class="text-neon text-sm font-mono">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technologies badges -->
+        <div class="mt-16 text-center animate-in" data-delay="500">
+            <h3 class="text-2xl font-semibold text-white mb-8">Technologies que j'utilise</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-4 py-2 glass-card text-red-400 text-sm font-medium">Angular</span>
+                <span class="px-4 py-2 glass-card text-blue-400 text-sm font-medium">Next.js</span>
+                <span class="px-4 py-2 glass-card text-yellow-400 text-sm font-medium">JavaScript</span>
+                <span class="px-4 py-2 glass-card text-orange-400 text-sm font-medium">Java</span>
+                <span class="px-4 py-2 glass-card text-green-400 text-sm font-medium">Spring Boot</span>
+                <span class="px-4 py-2 glass-card text-pink-400 text-sm font-medium">Tailwind</span>
+                <span class="px-4 py-2 glass-card text-purple-400 text-sm font-medium">MySQL</span>
+                <span class="px-4 py-2 glass-card text-cyan-400 text-sm font-medium">PostgreSQL</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projets" class="section-padding relative">
+    <div class="container-custom">
+        <div class="text-center mb-16 animate-in" data-delay="100">
+            <div class="inline-block px-4 py-2 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-full text-green-400 text-sm font-medium mb-4 backdrop-blur-sm border border-green-400/30">
+                💼 Portfolio
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Mes réalisations</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Découvrez mes projets qui transforment des idées en réalité digitale
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Projet 1 - Prédi-Gruik -->
+            <div class="project-card animate-in" data-delay="200">
+                <div class="neon-card group overflow-hidden project-card-inner">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <div class="text-center relative z-10">
+                                <i data-lucide="gamepad-2" class="w-16 h-16 text-white mb-4 animate-pulse"></i>
+                                <div class="text-white font-mono text-sm typing-effect">
+                                    &lt;Esports/&gt;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition-colors">
+                            Prédi-Gruik
+                        </h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
+                            Site Web de prédiction de matchs esport League of Legends avec système de paris et statistiques avancées des équipes.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full border border-blue-500/30">Next.js</span>
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full border border-green-500/30">React 18</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full border border-purple-500/30">API Rest</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/Flabas/Predi-Gruik" target="_blank" class="text-neon hover:text-blue-400 transition-colors group">
+                                    <i data-lucide="github" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                                </a>
+                            </div>
+                            <span class="text-xs text-gray-500">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 - LinkUp-Web -->
+            <div class="project-card animate-in" data-delay="300">
+                <div class="neon-card group overflow-hidden project-card-inner">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <div class="text-center relative z-10">
+                                <i data-lucide="users" class="w-16 h-16 text-white mb-4 animate-pulse"></i>
+                                <div class="text-white font-mono text-sm typing-effect">
+                                    &lt;Social-Network/&gt;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition-colors">
+                            LinkUp-Web
+                        </h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
+                            Réseau social interne développé pour mon ancien BTS avec système de posts, commentaires et messagerie instantanée.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-red-500/20 text-red-400 text-xs rounded-full border border-red-500/30">Laravel</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full border border-blue-500/30">PHP</span>
+                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full border border-yellow-500/30">MySQL</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="text-gray-500 text-sm">Projet privé BTS</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 - Muscu Track -->
+            <div class="project-card animate-in" data-delay="400">
+                <div class="neon-card group overflow-hidden project-card-inner">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <div class="text-center relative z-10">
+                                <i data-lucide="activity" class="w-16 h-16 text-white mb-4 animate-pulse"></i>
+                                <div class="text-white font-mono text-sm typing-effect">
+                                    &lt;Fitness-App/&gt;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition-colors">
+                            Muscu Track
+                        </h3>
+                        <p class="text-gray-400 mb-4 leading-relaxed">
+                            API et site web de suivi d'évolution de musculation avec graphiques de progression et planification d'entraînements.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-red-500/20 text-red-400 text-xs rounded-full border border-red-500/30">Angular</span>
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full border border-green-500/30">TypeScript</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full border border-blue-500/30">REST API</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-4">
+                                <span class="text-gray-500 text-sm">En développement</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Call to action -->
+    <div class="col-span-full flex justify-center items-center mt-16 min-h-[200px] animate-in" data-delay="500">
+        <div class="text-center">
+            <p class="text-gray-400 mb-6">Vous avez un projet en tête ?</p>
+            <a href="#contact" class="btn-primary inline-flex items-center gap-2">
+                <span>Discutons de votre projet</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section-padding relative grid-bg">
+    <div class="container-custom">
+        <div class="text-center mb-16 animate-in" data-delay="100">
+            <div class="inline-block px-4 py-2 bg-gradient-to-r from-pink-500/20 to-red-500/20 rounded-full text-pink-400 text-sm font-medium mb-4 backdrop-blur-sm border border-pink-400/30">
+                📧 Contact
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Travaillons ensemble</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Prêt à transformer votre vision en réalité digitale ? Discutons de votre projet !
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16">
+            <div class="animate-in" data-delay="200">
+                <h3 class="text-3xl font-semibold text-white mb-8">Créons quelque chose d'exceptionnel</h3>
+
+                <div class="space-y-8 mb-12">
+                    <div class="flex items-start space-x-4 group">
+                        <div class="w-12 h-12 bg-gradient-to-br from-neon to-blue-400 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="mail" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">Email</h4>
+                            <p class="text-gray-400">flahaut.aur@gmail.com</p>
+                            <p class="text-sm text-gray-500">Réponse sous 24h</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 group">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">Téléphone</h4>
+                            <p class="text-gray-400">06.50.94.17.38</p>
+                            <p class="text-sm text-gray-500">Lun-Ven 9h-18h</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4 group">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-1">Localisation</h4>
+                            <p class="text-gray-400">Niort 79000</p>
+                            <p class="text-sm text-gray-500">Disponible pour télétravail</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Suivez-moi</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/Flabas" target="_blank" class="group">
+                            <div class="w-12 h-12 glass-card flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="github" class="w-6 h-6 text-gray-400 group-hover:text-neon transition-colors"></i>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/aur%C3%A9lien-flahaut-8ab750264/" target="_blank" class="group">
+                            <div class="w-12 h-12 glass-card flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="linkedin" class="w-6 h-6 text-gray-400 group-hover:text-blue-400 transition-colors"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de contact -->
+            <div class="animate-in" data-delay="400">
+                <div class="neon-card p-8">
+                    <h3 class="text-2xl font-semibold text-white mb-6">Démarrons votre projet</h3>
+                    <form class="space-y-6" id="contact-form">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nom *</label>
+                                <input type="text" id="name" name="name" required
+                                       class="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-neon focus:border-transparent text-white placeholder-gray-400 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-neon focus:border-transparent text-white placeholder-gray-400 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Sujet</label>
+                            <select id="subject" name="subject"
+                                    class="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-neon focus:border-transparent text-white transition-all">
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="website">Site web vitrine</option>
+                                <option value="ecommerce">Site e-commerce</option>
+                                <option value="webapp">Application web</option>
+                                <option value="mobile">Application mobile</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="budget" class="block text-sm font-medium text-gray-300 mb-2">Budget estimé</label>
+                            <select id="budget" name="budget"
+                                    class="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-neon focus:border-transparent text-white transition-all">
+                                <option value="">Sélectionnez votre budget</option>
+                                <option value="1000-3000">1 000€ - 3 000€</option>
+                                <option value="3000-5000">3 000€ - 5 000€</option>
+                                <option value="5000-10000">5 000€ - 10 000€</option>
+                                <option value="10000+">10 000€+</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message *</label>
+                            <textarea id="message" name="message" rows="5" required
+                                      placeholder="Décrivez votre projet, vos objectifs et vos attentes..."
+                                      class="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-neon focus:border-transparent text-white placeholder-gray-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full group">
+                            <span class="flex items-center justify-center gap-2">
+                                Envoyer le message
+                                <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Temps de réponse -->
+                    <div class="mt-6 p-4 glass-card">
+                        <div class="flex items-center space-x-2 text-sm text-gray-400">
+                            <i data-lucide="clock" class="w-4 h-4 text-neon"></i>
+                            <span>Réponse garantie sous 24h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="relative py-12 border-t border-gray-800">
+    <div class="container-custom relative z-10">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <!-- Logo et description -->
+            <div class="md:col-span-2">
+                <h3 class="text-2xl font-bold gradient-text mb-4">Aurélien.dev</h3>
+                <p class="text-gray-400 mb-4 leading-relaxed">
+                    Développeur passionné créant des expériences numériques exceptionnelles.
+                    Transformons ensemble vos idées en solutions digitales innovantes.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="https://github.com/Flabas" target="_blank" class="group">
+                        <div class="w-10 h-10 glass-card flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="github" class="w-5 h-5 text-gray-400 group-hover:text-neon transition-colors"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aur%C3%A9lien-flahaut-8ab750264/" target="_blank" class="group">
+                        <div class="w-10 h-10 glass-card flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-gray-400 group-hover:text-blue-400 transition-colors"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation rapide -->
+            <div>
+                <h4 class="text-white font-semibold mb-4">Navigation</h4>
+                <ul class="space-y-2">
+                    <li><a href="#accueil" class="text-gray-400 hover:text-neon transition-colors">Accueil</a></li>
+                    <li><a href="#apropos" class="text-gray-400 hover:text-neon transition-colors">À propos</a></li>
+                    <li><a href="#competences" class="text-gray-400 hover:text-neon transition-colors">Compétences</a></li>
+                    <li><a href="#projets" class="text-gray-400 hover:text-neon transition-colors">Projets</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-neon transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h4 class="text-white font-semibold mb-4">Services</h4>
+                <ul class="space-y-2">
+                    <li><span class="text-gray-400">Sites web vitrines</span></li>
+                    <li><span class="text-gray-400">E-commerce</span></li>
+                    <li><span class="text-gray-400">Applications web</span></li>
+                    <li><span class="text-gray-400">Applications mobiles</span></li>
+                    <li><span class="text-gray-400">Consulting</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 border-t border-gray-800 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2024 Aurélien Flahaut. Tous droits réservés. Fait avec
+                    <span class="text-red-400">♥</span> et beaucoup de
+                    <span class="text-yellow-400">☕</span>
+                </p>
+                <div class="flex items-center space-x-4 text-xs text-gray-500">
+                    <span class="flex items-center space-x-1">
+                        <i data-lucide="code" class="w-3 h-3"></i>
+                        <span>Développé avec passion</span>
+                    </span>
+                    <span class="flex items-center space-x-1">
+                        <i data-lucide="zap" class="w-3 h-3 text-neon"></i>
+                        <span>Optimisé pour la performance</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript pour les animations et interactions -->
+<script src="./src/script.js"></script>
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Floating particles
+    const particlesContainer = document.getElementById('particles');
+
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        particlesContainer.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 6000);
+    }
+
+    // Create particles periodically
+    setInterval(createParticle, 2000);
+
+    // Scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.delay || 0;
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, parseInt(delay));
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-in').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('back-to-top');
+
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Form submission
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Merci pour votre message ! Je vous répondrai sous peu.');
+    });
+
+    // Simulate real-time stats
+    function updateStats() {
+        const visitCounter = document.getElementById('visit-counter');
+        const lastUpdate = document.getElementById('last-update');
+
+        if (visitCounter) {
+            let visits = parseInt(visitCounter.textContent.replace(/[^\d]/g, ''));
+            visits += Math.floor(Math.random() * 3);
+            visitCounter.textContent = visits.toLocaleString() + ' visites';
+        }
+
+        if (lastUpdate) {
+            lastUpdate.textContent = new Date().toLocaleDateString('fr-FR');
+        }
+    }
+
+    // Update stats every 10 seconds
+    setInterval(updateStats, 10000);
+    updateStats();
+</script>
+</body>
+</html>

@@ -95,27 +95,29 @@ document.addEventListener('DOMContentLoaded', function() {
             followerX += (mouseX - followerX) * 0.1;
             followerY += (mouseY - followerY) * 0.1;
             
-            cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
-            follower.style.transform = `translate(${followerX}px, ${followerY}px)`;
-            
+            // Centrer le curseur sur la position de la souris (curseur fait 20px, donc -10px pour centrer)
+            cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+            // Centrer le follower sur la position de la souris (follower fait 40px, donc -20px pour centrer)
+            follower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px)`;
+
             requestAnimationFrame(animateCursor);
         }
         
         animateCursor();
         
-        // Effets sur hover
+        // Effets sur hover réduits
         document.querySelectorAll('a, button, [role="button"], .neon-card').forEach(el => {
             el.addEventListener('mouseenter', () => {
-                cursor.style.transform += ' scale(1.5)';
+                cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px) scale(1.2)`; // Réduit de 1.5 à 1.2
                 cursor.style.background = 'radial-gradient(circle, #ff0080, #ffff00, #00ff88)';
-                follower.style.transform += ' scale(2)';
-                follower.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+                follower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px) scale(1.5)`; // Réduit de 2 à 1.5
+                follower.style.borderColor = 'rgba(255, 0, 128, 0.4)'; // Réduit l'opacité
             });
             
             el.addEventListener('mouseleave', () => {
-                cursor.style.transform = cursor.style.transform.replace(' scale(1.5)', '');
+                cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px) scale(1)`;
                 cursor.style.background = '';
-                follower.style.transform = follower.style.transform.replace(' scale(2)', '');
+                follower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px) scale(1)`;
                 follower.style.borderColor = '';
             });
         });
@@ -179,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
             bgElements.forEach(el => {
                 el.style.transform = `translate3d(0, ${scrolled * 0.2}px, 0) scale(${1 + scrolled * 0.0002})`;
             });
-            
+
             // Navbar avec effet de blur progressif
             const nav = document.querySelector('nav');
             const opacity = Math.min(scrolled / 100, 1);
@@ -404,12 +406,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
                 
-                const strength = 0.3;
+                const strength = 0.06; // Réduit de 0.3 à 0.05 pour un effet beaucoup plus subtil
                 const transformX = x * strength;
                 const transformY = y * strength;
                 
-                element.style.transform = `translate(${transformX}px, ${transformY}px) rotateX(${y * 0.05}deg) rotateY(${x * 0.05}deg)`;
-                element.style.boxShadow = `${transformX}px ${transformY + 10}px 30px rgba(0, 255, 136, 0.3)`;
+                element.style.transform = `translate(${transformX}px, ${transformY}px) rotateX(${y * 0.005}deg) rotateY(${x * 0.005}deg)`; // Réduit aussi la rotation
+                element.style.boxShadow = `${transformX}px ${transformY + 2}px 10px rgba(0, 255, 136, 0.15)`; // Réduit l'ombre
             });
             
             element.addEventListener('mouseleave', () => {
@@ -630,35 +632,8 @@ document.addEventListener('DOMContentLoaded', function() {
             document.head.appendChild(style);
         }
     }
-    
-    function initializeMatrixEffect() {
-        const matrixContainer = document.createElement('div');
-        matrixContainer.className = 'matrix-bg';
-        document.body.appendChild(matrixContainer);
-        
-        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-        const columns = Math.floor(window.innerWidth / 20);
-        
-        function createMatrixChar() {
-            const char = document.createElement('div');
-            char.className = 'matrix-char';
-            char.textContent = chars[Math.floor(Math.random() * chars.length)];
-            char.style.left = Math.random() * 100 + '%';
-            char.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            char.style.animationDelay = Math.random() * 2 + 's';
-            
-            matrixContainer.appendChild(char);
-            
-            setTimeout(() => {
-                if (matrixContainer.contains(char)) {
-                    matrixContainer.removeChild(char);
-                }
-            }, 5000);
-        }
-        
-        // Créer des caractères de la matrice périodiquement
-        setInterval(createMatrixChar, 200);
-    }
+
+
     
     function initializeInteractiveParticles() {
         let mouseX = 0, mouseY = 0;
